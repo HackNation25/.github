@@ -87,6 +87,30 @@ Repozytorium frontendu:
 Repozytorium backendu:  
 👉 https://github.com/HackNation25/back-api
 
+### Ogólna architektura
+
+```mermaid
+flowchart LR
+  user["User"]
+  browser["Browser"]
+  frontend["Frontend (React + TypeScript)"]
+  backend["Backend (Nest.js API)"]
+  db["Database"]
+  cdn["Static hosting (frontend)"]
+  tiles["Map tiles server"]
+  gmaps["Google Maps"]
+
+  user --> browser
+  browser --> cdn
+  cdn --> frontend
+
+  frontend --> backend
+  backend --> db
+
+  frontend --> tiles
+  frontend --> gmaps
+```
+
 ---
 
 ## Zespół
